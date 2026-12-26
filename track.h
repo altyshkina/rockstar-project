@@ -47,7 +47,7 @@ inline void registerKeyPress(unsigned int key)
             play(key4Sound);
             break;
         }
-        score += 10;
+        score += 15;
         combo++;
     } else {
         // TODO
