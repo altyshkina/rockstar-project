@@ -29,7 +29,10 @@ void update()
     case endState:
         if (IsKeyPressed(KEY_ENTER)) {
             programState = menuState;
-            // TODO
+            unloadTrack();
+        loadTrack();
+        score = 0;
+        combo = 0;
         }
         break;
     }
