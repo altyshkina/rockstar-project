@@ -3,6 +3,8 @@
 
 #include "globals.h"
 
+static Texture2D menuBgTexture;
+
 inline void loadFonts()
 {
     defaultFont = LoadFontEx("data/fonts/ARCADE_N.TTF", 256, nullptr, 0);
@@ -20,6 +22,7 @@ inline void loadImages()
     key3Texture = LoadTexture("data/textures/key3.png");
     key4Texture = LoadTexture("data/textures/key4.png");
     logotypeTexture = LoadTexture("data/textures/logotype.png");
+    menuBgTexture = LoadTexture("data/textures/menu_bg.png");
 }
 
 inline void unloadImages()

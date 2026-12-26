@@ -30,7 +30,7 @@ inline void drawMenu()
         (screenSize.x - size) * 0.5f,
         (screenSize.y - size) * 0.5f
     };
-    drawTexture(logotypeTexture, pos, size);
+    drawTexture(menuBgTexture, { 0.0f, 0.0f }, screenSize);
     drawText(menuText);
 }
 
