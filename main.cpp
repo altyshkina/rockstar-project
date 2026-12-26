@@ -22,7 +22,7 @@ void update()
         checkForLateKeys();
 
         if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) {
-            // TODO
+            programState = endState;
         }
 
         break;
