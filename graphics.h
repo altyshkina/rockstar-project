@@ -31,7 +31,9 @@ inline void drawMenu()
         (screenSize.y - size) * 0.5f
     };
     drawTexture(menuBgTexture, { 0.0f, 0.0f }, screenSize);
-    drawText(menuText);
+    if (static_cast<int>(GetTime() * 2) % 2 == 0) {
+        drawText(menuText);
+    }
 }
 
 inline void drawScore()
