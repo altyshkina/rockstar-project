@@ -118,15 +118,21 @@ default:
 
 inline void drawEndScreen()
 {
-    Text resultsText = {
-        "Results",
+    std::string title = "Results";
+    if (lives <= 0) {
+    title = "You Lose";
+   }
+   Text resultsText = {
+        title,
         RED,
         &defaultFont,
         80.0f,
         3.0f,
         { 0.5f, 0.2f }
     };
+    
     drawText(resultsText);
+    
     Text scoreText = {
         "Score: " + std::to_string(score),
         WHITE,
