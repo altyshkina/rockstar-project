@@ -50,8 +50,11 @@ inline void registerKeyPress(unsigned int key)
         score += 15;
         combo++;
     } else {
-        // TODO
-        }    }
+        misses++;
+        lives = 3;
+        combo = 0;
+      }    
+}
     
 inline void checkForLateKeys()
 {
@@ -60,7 +63,10 @@ inline void checkForLateKeys()
         if (track[i].type != KEY_NULL && ms > track[i].timestamp) {
             if (ms - track[i].timestamp > reactionEpsilon + forgivenessEpsilon) {
                 track[i].type = KEY_NULL;
-                // TODO
+                track[i].type = KEY_NULL;
+                misses++;
+                lives--;
+                combo = 0;
             }
         }
     }

@@ -9,9 +9,10 @@ void update()
 {
     switch (programState) {
     case menuState:
-        if (IsKeyPressed(KEY_ENTER))
+        if (IsKeyPressed(KEY_ENTER)) {
         programState = playingState;
         startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+    }
         break;
     case playingState:
         for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
@@ -20,6 +21,9 @@ void update()
         }
 
         checkForLateKeys();
+        if (lives <= 0) {
+    programState = endState;
+}
 
         if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) {
             programState = endState;

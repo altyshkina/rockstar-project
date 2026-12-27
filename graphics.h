@@ -56,7 +56,18 @@ inline void drawScore()
         { 0.8f, 0.9f }
     };
     drawText(comboText);
+
+    Text livesText = {
+        "Lives: " + std::to_string(lives),
+        WHITE,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.5f, 0.9f }
+    };
+    drawText(livesText);
 }
+
 
 inline void drawFretboard()
 {
