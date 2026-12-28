@@ -37,6 +37,7 @@ void update()
         loadTrack();
         score = 0;
         combo = 0;
+        lives = 20;
         }
         break;
     }

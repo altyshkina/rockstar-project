@@ -21,8 +21,10 @@ inline bool isValidStroke(unsigned int key, long long ms)
 {
     for (int i = 0; i < trackSize; i++) {
         if (track[i].type == key) {
-            if (abs(ms - track[i].timestamp) < reactionEpsilon + forgivenessEpsilon) {
+            long long diff = abs(ms - track[i].timestamp);
+            if (diff < reactionEpsilon + forgivenessEpsilon) {
                 track[i].type = KEY_NULL;
+                lastDiff = diff;
                 return true;
             }
         }
@@ -47,11 +49,14 @@ inline void registerKeyPress(unsigned int key)
             play(key4Sound);
             break;
         }
-        score += 15;
+          if (lastDiff < perfectEpsilon) {
+            score += 30;
+        } else {
+            score += 15;
+        }
         combo++;
     } else {
         misses++;
-        lives = 3;
         combo = 0;
       }    
 }

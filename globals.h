@@ -12,7 +12,9 @@ inline constexpr long long reactionEpsilon = 120; // ms; 240ms in total, but 120
 inline constexpr long long forgivenessEpsilon = 48; // ms
 inline constexpr long long trackSpacing = 3000; // ms; buffer on either end of the track
 inline size_t score = 0, combo = 0, maxCombo = 0, misses = 0;
-inline int lives = 3;
+inline int lives = 20; 
+inline long long lastDiff = 0;
+inline int perfectEpsilon = 60;
 
 struct Pick {
     KeyboardKey type;
@@ -83,7 +85,7 @@ inline enum ProgramState {
     menuState,
     playingState,
     endState
-} programState = menuState;
+}programState = menuState;
 
 // track.h
 inline void loadTrack();
