@@ -143,7 +143,15 @@ inline void drawEndScreen()
     };
     drawText(scoreText);
 
-    // TODO
+        Text comboText = {
+        "Max combo: " + std::to_string(maxCombo),
+        WHITE,
+        &defaultFont,
+        40.0f,
+        3.0f,
+        { 0.5f, 0.5f }
+    };
+    drawText(comboText);
 
     drawText(endSubtitle);
 }

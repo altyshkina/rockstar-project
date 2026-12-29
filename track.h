@@ -55,6 +55,9 @@ inline void registerKeyPress(unsigned int key)
             score += 15;
         }
         combo++;
+                if (combo > maxCombo) {
+            maxCombo = combo;
+        }
     } else {
         misses++;
         combo = 0;
