@@ -4,6 +4,12 @@
 #include "globals.h"
 
 static Texture2D menuBgTexture;
+static Texture2D saturnTexture;
+static Texture2D earthTexture;
+static Texture2D astronautTexture;
+static Texture2D dancerTexture;
+static Texture2D guitarTexture;
+static Texture2D ufoTexture;
 
 inline void loadFonts()
 {
@@ -23,6 +29,12 @@ inline void loadImages()
     key4Texture = LoadTexture("data/textures/key4.png");
     logotypeTexture = LoadTexture("data/textures/logotype.png");
     menuBgTexture = LoadTexture("data/textures/menu_bg.png");
+    saturnTexture = LoadTexture("data/textures/saturn.png");
+    earthTexture = LoadTexture("data/textures/earth.png");
+    astronautTexture = LoadTexture("data/textures/astronaut.png");
+    dancerTexture = LoadTexture("data/textures/dancer.png");
+    guitarTexture = LoadTexture("data/textures/guitar.png");
+    ufoTexture = LoadTexture("data/textures/ufo.png");
 }
 
 inline void unloadImages()
@@ -32,6 +44,7 @@ inline void unloadImages()
     UnloadTexture(key3Texture);
     UnloadTexture(key4Texture);
     UnloadTexture(logotypeTexture);
+
 }
 
 inline void drawTexture(const Texture2D& texture, const Vector2 pos, const float size)

@@ -31,6 +31,23 @@ inline void drawMenu()
         (screenSize.y - size) * 0.5f
     };
     drawTexture(menuBgTexture, { 0.0f, 0.0f }, screenSize);
+    float earthWidth = screenSize.x * 0.4f;
+    float earthHeight = earthWidth * earthTexture.height / earthTexture.width;
+    drawTexture(earthTexture, { screenSize.x * 0.62f, screenSize.y * 0.5f }, { earthWidth, earthHeight });
+    float saturnWidth = screenSize.x * 0.25f;
+    float saturnHeight = saturnWidth * saturnTexture.height / saturnTexture.width;
+    drawTexture(saturnTexture, { screenSize.x * 0.02f, screenSize.y * 0.03f }, { saturnWidth, saturnHeight });
+    float ufoWidth = screenSize.x * 0.4f;
+    float ufoX = screenSize.x * 0.3f;
+    float ufoTopHeight = ufoWidth * ufoTexture.height / ufoTexture.width * 0.7f;
+
+    Rectangle topSource = { 0.0f, 0.0f, (float)ufoTexture.width, ufoTexture.height * 0.7f };
+    Rectangle topDest = { ufoX, 0.0f, ufoWidth, ufoTopHeight };
+    DrawTexturePro(ufoTexture, topSource, topDest, { 0.0f, 0.0f }, 0.0f, WHITE);
+
+    Rectangle beamSource = { 0.0f, ufoTexture.height * 0.7f, (float)ufoTexture.width, ufoTexture.height * 0.3f };
+    Rectangle beamDest = { ufoX, ufoTopHeight, ufoWidth, screenSize.y - ufoTopHeight };
+    DrawTexturePro(ufoTexture, beamSource, beamDest, { 0.0f, 0.0f }, 0.0f, WHITE);
     if (static_cast<int>(GetTime() * 2) % 2 == 0) {
         drawText(menuText);
     }
