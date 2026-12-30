@@ -31,6 +31,12 @@ inline void drawMenu()
         (screenSize.y - size) * 0.5f
     };
     drawTexture(menuBgTexture, { 0.0f, 0.0f }, screenSize);
+    float dancerWidth = screenSize.x * 0.16f;
+    float dancerHeight = dancerWidth * dancerTexture.height / dancerTexture.width;
+    drawTexture(dancerTexture, { screenSize.x * 0.78f, screenSize.y * 0.11f }, { dancerWidth, dancerHeight });
+    float astronautWidth = screenSize.x * 0.17f;
+    float astronautHeight = astronautWidth * astronautTexture.height / astronautTexture.width;
+    drawTexture(astronautTexture, { screenSize.x * 0.08f, screenSize.y * 0.4f }, { astronautWidth, astronautHeight });
     float earthWidth = screenSize.x * 0.4f;
     float earthHeight = earthWidth * earthTexture.height / earthTexture.width;
     drawTexture(earthTexture, { screenSize.x * 0.62f, screenSize.y * 0.5f }, { earthWidth, earthHeight });
@@ -48,6 +54,12 @@ inline void drawMenu()
     Rectangle beamSource = { 0.0f, ufoTexture.height * 0.7f, (float)ufoTexture.width, ufoTexture.height * 0.3f };
     Rectangle beamDest = { ufoX, ufoTopHeight, ufoWidth, screenSize.y - ufoTopHeight };
     DrawTexturePro(ufoTexture, beamSource, beamDest, { 0.0f, 0.0f }, 0.0f, WHITE);
+    float guitarWidth = screenSize.x * 0.6f;
+    float guitarHeight = guitarWidth * guitarTexture.height / guitarTexture.width;
+    float guitarAngle = 0.0f;
+    Rectangle guitarSource = { 0.0f, 0.0f, (float)guitarTexture.width, (float)guitarTexture.height };
+    Rectangle guitarDest = { screenSize.x * 0.58f, screenSize.y * 0.65f, guitarWidth, guitarHeight };
+    DrawTexturePro(guitarTexture, guitarSource, guitarDest, { guitarWidth * 0.5f, guitarHeight * 0.5f }, guitarAngle, WHITE);
     if (static_cast<int>(GetTime() * 2) % 2 == 0) {
         drawText(menuText);
     }
