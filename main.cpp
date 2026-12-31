@@ -9,10 +9,15 @@ void update()
 {
     switch (programState) {
     case menuState:
-        if (IsKeyPressed(KEY_ENTER)) {
-        programState = playingState;
-        startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
-    }
+        if (IsKeyPressed(KEY_ENTER) && !leavingMenu) {
+            leavingMenu = true;
+            leaveStart = GetTime();
+        }
+        if (leavingMenu && GetTime() - leaveStart > leaveDuration) {
+            leavingMenu = false;
+            programState = playingState;
+            startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+        }
         break;
     case playingState:
         for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
@@ -46,7 +51,7 @@ void update()
 void draw()
 {
     switch (programState) {
-    case menuState:
+        case menuState:
         drawMenu();
         break;
     case playingState:
