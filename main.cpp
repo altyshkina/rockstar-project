@@ -20,7 +20,7 @@ void update()
         }
         break;
     case playingState:
-        for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
+        for (int key = KEY_ONE; key <= KEY_FIVE; key++) {
             if (IsKeyPressed(key))
                 registerKeyPress(key);
         }
@@ -42,6 +42,7 @@ void update()
         loadTrack();
         score = 0;
         combo = 0;
+        maxCombo = 0;
         lives = 20;
         }
         break;

@@ -7,8 +7,15 @@ inline void loadTrack()
 {
     trackSize = track1Size;
     track = new Pick[trackSize];
+    int count = 0;
     for (int i = 0; i < trackSize; i++) {
         track[i] = track1[i];
+        if (track[i].type == KEY_FOUR) {
+            count++;
+            if (count % 2 == 0) {
+                track[i].type = KEY_FIVE;
+            }
+        }
     }
 }
 
@@ -46,6 +53,9 @@ inline void registerKeyPress(unsigned int key)
             play(key3Sound);
             break;
         case KEY_FOUR:
+            play(key4Sound);
+            break;
+        case KEY_FIVE:
             play(key4Sound);
             break;
         }

@@ -30,7 +30,6 @@ inline void drawMenuScene(float progress)
         (screenSize.x - size) * 0.5f,
         (screenSize.y - size) * 0.5f
     };
-
     drawTexture(menuBgTexture, { 0.0f, 0.0f }, screenSize);
     float dancerWidth = screenSize.x * 0.16f;
     float dancerHeight = dancerWidth * dancerTexture.height / dancerTexture.width;
@@ -152,12 +151,16 @@ switch (type) {
     case KEY_FOUR:
     texture = key4Texture;
     break;
+    case KEY_FIVE:
+    texture = key5Texture;
+    break;
 default:
-    break;}
-        drawTexture(texture, { x, y }, keySize);
+        break;
     }
+    drawTexture(texture, { x, y }, keySize);
+  }
 }
-
+        
 inline void drawEndScreen()
 {
     std::string title = "Results";

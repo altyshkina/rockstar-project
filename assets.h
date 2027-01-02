@@ -10,6 +10,7 @@ static Texture2D astronautTexture;
 static Texture2D dancerTexture;
 static Texture2D guitarTexture;
 static Texture2D ufoTexture;
+static Texture2D key5Texture;
 
 inline void loadFonts()
 {
@@ -23,10 +24,11 @@ inline void unloadFonts()
 
 inline void loadImages()
 {
-    key1Texture = LoadTexture("data/textures/key1.png");
-    key2Texture = LoadTexture("data/textures/key2.png");
-    key3Texture = LoadTexture("data/textures/key3.png");
-    key4Texture = LoadTexture("data/textures/key4.png");
+    key1Texture = LoadTexture("data/textures/note1_blue.png");
+    key2Texture = LoadTexture("data/textures/note2_purple.png");
+    key3Texture = LoadTexture("data/textures/note3_teal.png");
+    key4Texture = LoadTexture("data/textures/note4_orange.png");
+    key5Texture = LoadTexture("data/textures/note5_yellow.png");
     logotypeTexture = LoadTexture("data/textures/logotype.png");
     menuBgTexture = LoadTexture("data/textures/menu_bg.png");
     saturnTexture = LoadTexture("data/textures/saturn.png");
@@ -61,11 +63,14 @@ inline void drawTexture(const Texture2D& texture, const Vector2 pos, const Vecto
 
 inline void loadSounds()
 {
-    key1Sound = LoadSound("data/sounds/1.ogg");
-    key2Sound = LoadSound("data/sounds/2.ogg");
-    key3Sound = LoadSound("data/sounds/3.ogg");
-    key4Sound = LoadSound("data/sounds/4.ogg");
-    keyMissSound = LoadSound("data/sounds/miss.ogg");
+    key1Sound = LoadSound("data/sounds/alien.mp3");
+    key2Sound = LoadSound("data/sounds/alien.mp3");
+    key3Sound = LoadSound("data/sounds/alien.mp3");
+    key4Sound = LoadSound("data/sounds/alien.mp3");
+    SetSoundPitch(key1Sound, 1.0f);
+    SetSoundPitch(key2Sound, 1.2f);
+    SetSoundPitch(key3Sound, 1.5f);
+    SetSoundPitch(key4Sound, 1.8f);
 }
 
 inline void unloadSounds()
